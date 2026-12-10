@@ -32,7 +32,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           test -s out/video.mp4
-          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json out/video.mp4 > out/probe.json
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/video.mp4 > out/probe.json
           cat out/probe.json
           python - <<'PY'
           import json

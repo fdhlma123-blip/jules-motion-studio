@@ -37,11 +37,14 @@ jobs:
           python - <<'PY'
           import json
           d=json.load(open('out/probe.json'))
-          s=next(x for x in d['streams'] if x.get('codec_type')=='video')
+          video=next((x for x in d['streams'] if x.get('codec_type')=='video'), None)
+          audio=next((x for x in d['streams'] if x.get('codec_type')=='audio'), None)
           duration=float(d['format']['duration'])
-          assert s['width']==1080 and s['height']==1920, s
+          assert video is not None, d['streams']
+          assert video['width']==1080 and video['height']==1920, video
           assert abs(duration-41.7)<0.15, duration
-          print(f'PASS: {s["width"]}x{s["height"]}, {duration:.3f}s')
+          assert audio is not None, d['streams']
+          print(f'PASS: {video["width"]}x{video["height"]}, {duration:.3f}s, audio={audio.get("codec_name")}')
           PY
       - uses: actions/upload-artifact@v4
         with:

@@ -117,7 +117,7 @@ const Finish:React.FC=()=>{const f=useCurrentFrame();return <div style={{positio
  <div style={{textAlign:"center",fontSize:23,color:C.muted,marginTop:17}}>الذكاء الاصطناعي في صناعة المحتوى</div>
  </div>};
 const SceneBody:React.FC<{kind:string;step:number}> = ({kind,step})=><AbsoluteFill><Backdrop seed={step}/><Header step={step}/>
- {kind==="intro"?<Intro/>:kind==="claude"?<><Title a="Claude" b="للكتابة والتفكير"/><Claude/></>:kind==="chatgpt"?<><Title a="ChatGPT" b="للنصوص والصور"/><ChatGPT/></>:kind==="gemini"?<><Title a="Gemini" b="للفيديو والمحتوى"/><Gemini/></>:kind==="eleven"?<><Title a="ElevenLabs" b="للصوت والتعليق"/><Eleven/></>:kind==="canva"?<><Title a="Canva" b="للتصميم والإخراج"/><Canva/></>:kind==="compare"?<><Title a="السر مو في كثرة الأدوات" b="بل في اختيارها"/><Compare/></>:<><Finish/></>}
+ {kind==="intro"?<Intro/>:kind==="claude"?<Claude/>:kind==="chatgpt"?<ChatGPT/>:kind==="gemini"?<Gemini/>:kind==="eleven"?<Eleven/>:kind==="canva"?<Canva/>:kind==="compare"?<><Title a="السر مو في كثرة الأدوات" b="بل في اختيارها"/><Compare/></>:<><Finish/></>}
  <Caption text={beats[step].caption}/>
  </AbsoluteFill>;
 

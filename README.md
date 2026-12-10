@@ -1,22 +1,10 @@
-# Jules Motion Studio — Dark Tech Edition
+# Jules Motion Studio — Reference-matched AI tools explainer
 
-استوديو موشن جرافيك عربي يعمل عبر GitHub Actions. المشروع الحالي ينتج فيديو شرح عمودي بعنوان **كيف تحمي كلمة مرورك؟** بأسلوب Dark Tech Cinematic: واجهات زجاجية، أزرق نيون، لمسات ذهبية، ورسوم تفاعلية متزامنة مع التعليق الصوتي.
+This project recreates the uploaded Arabic short-form explainer's visual sequence and motion language as an editable Remotion composition.
 
-## الإنتاج
-- 1080×1920، 30fps، 50 ثانية.
-- Remotion 4 + React + TypeScript.
-- التعليق الصوتي العربي يُولّد في GitHub Actions بصوت Edge TTS: ar-SA-HamedNeural.
-- MP4 يُرفع كـ GitHub Actions Artifact باسم `dark-tech-motion-video`.
+- 1080x1920, 30fps, 41.7 seconds (1251 frames).
+- Scene sequence: floating tool logos, Claude, ChatGPT, Gemini, ElevenLabs, Canva, tool comparison, finished-content end card.
+- Visual language: deep navy, cyan particles, gold vertical light-wipe, glass UI panels, staggered entrances, animated progress and waveform.
+- Arabic narration is generated in GitHub Actions with Edge TTS (ar-SA-HamedNeural).
 
-## التشغيل
-كل Push إلى `main` يشغّل فحص TypeScript ثم توليد التعليق الصوتي والرندر ورفع MP4. يمكن أيضاً تشغيل Workflow يدوياً من Actions.
-
-## البنية
-- `src/MainVideo.tsx`: المشاهد والحركة والرسوم.
-- `src/Root.tsx`: إعداد التكوين.
-- `public/narration.txt`: نص التعليق الصوتي.
-- `.github/workflows/render.yml`: خط الإنتاج السحابي.
-- `.agents/skills/dark-tech-motion/SKILL.md`: دليل الأسلوب القابل لإعادة الاستخدام.
-
-## ملاحظة
-لا يحتوي المستودع على ملف MP4 ثابت؛ الفيديو النهائي يُنتج داخل GitHub Actions ويُتاح من صفحة Artifacts الخاصة بالتشغيل.
+Push to main to typecheck, synthesize narration, render MP4, verify duration and upload the `reference-matched-motion-video` artifact.

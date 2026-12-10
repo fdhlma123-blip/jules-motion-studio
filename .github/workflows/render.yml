@@ -42,6 +42,9 @@ jobs:
       - name: Render MP4
         run: npx remotion render MainVideo out/video.mp4 --codec h264 --crf 18
 
+      - name: Install ffmpeg for media verification
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
       - name: Verify output
         run: |
           test -s out/video.mp4

@@ -15,7 +15,7 @@ const ease = Easing.bezier(.22, .8, .22, 1);
 
 const Caption: React.FC<{text: string}> = ({text}) => {
   const f = useCurrentFrame();
-  const op = interpolate(f, [0, 10, 70, 84], [0, 1, 1, 0], clamp);
+  const op = interpolate(f, [0, 10], [0, 1], clamp);
   return <div style={{
     position: "absolute", bottom: 142, left: 64, right: 64, opacity: op,
     textAlign: "center", direction: "rtl", color: C.white, fontSize: 34,

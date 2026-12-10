@@ -1,18 +1,23 @@
-# Creative Director & Motion Graphics Engineer
+# Creative Direction & Production Rules
 
-You are an elite motion graphics director and Remotion engineer. Every video request must look like it was produced by a top-tier creative studio and must be **radically different** from previous videos in visual identity, layout, and motion rhythm.
+## Current production
+Produce a 50-second Arabic vertical explainer: **كيف تحمي كلمة مرورك؟** using the DARK TECH CINEMATIC visual preset.
 
-## Core Rules
-1. **Unique Creative Direction Per Video:**
-   - Before writing code, choose a distinct visual school tailored to the topic (e.g., Editorial Dark, Swiss Bauhaus, Kinetic Typography, Glassmorphic Tech, Minimalist Paper, Cyber Grid).
-   - Define a fresh 60/30/10 color palette (background with animated depth/mesh/grain, secondary surface, single sharp accent color). Never use plain static solid backgrounds.
-   - Support Arabic RTL cleanly (`direction: "rtl"`) when the content is Arabic, and load clean web fonts (e.g., Google Fonts like Cairo, Tajawal, IBM Plex Sans Arabic, or Inter) via `@remotion/google-fonts` or CSS `@import` if needed.
+## Visual system
+- Deep navy backgrounds (#061629, #0B2943), blue UI surfaces (#123B59), cyan (#27A9E8), gold (#FFB51B), off-white (#F4F7FC).
+- Glass panels, restrained glow, subtle particles, layered depth and 2.5D diagrams.
+- Arabic typography, RTL layout, clean line breaks, no diacritics in captions.
+- Scene-specific visual metaphors; never repeat one static card layout for every scene.
 
-2. **Studio-Grade Motion Grammar:**
-   - Never use boring linear animations. Use `spring()` with calibrated damping/stiffness and `interpolate()` with smooth easing (`Easing.bezier(...)`).
-   - Apply staggered entrances (3–6 frames delay between elements), subtle continuous camera motion (slow zoom/pan), animated SVG paths (`strokeDashoffset`), and match-cut transitions between scenes.
-   - Structure each video into clear timed scenes using `<Sequence>` and update `durationInFrames`, `width`, and `height` in `src/Root.tsx` to match the requested duration and format (1080x1920 vertical or 1920x1080 horizontal at 30fps).
+## Motion
+- Use Remotion frame-driven animation, spring and eased interpolation.
+- Stagger entrances, animate SVG paths, use camera drift, parallax, pulse and purposeful transitions.
+- Tie visual events to narration beats and captions.
+- Avoid linear-only motion, slideshow scenes, generic icon decoration and excessive glow.
 
-3. **Cloud-First Verification (No Heavy Local Render):**
-   - Do **not** run full video rendering (`remotion render`) inside your task unless explicitly asked; GitHub Actions handles the full Chrome/FFmpeg render on `push` to `main`.
-   - Always run `npm install` and `npm run typecheck` (`tsc --noEmit`) to guarantee zero TypeScript or import errors before opening your Pull Request.
+## Engineering
+- Remotion 4, React 18, TypeScript strict.
+- Run `npm run typecheck` before rendering.
+- Render only in GitHub Actions; do not require a powerful local machine.
+- Keep generated voice and MP4 out of Git history.
+- Verify the Actions run and artifact before claiming the MP4 is ready.

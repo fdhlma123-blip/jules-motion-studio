@@ -1,6 +1,6 @@
 {
-  "name": "jules-motion-studio",
-  "version": "1.0.0",
+  "name": "jules-motion-studio-dark-tech",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "typecheck": "tsc --noEmit",

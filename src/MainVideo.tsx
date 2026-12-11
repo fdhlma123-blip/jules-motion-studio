@@ -3,6 +3,7 @@ import {AbsoluteFill, Audio, Easing, Sequence, interpolate, spring, staticFile, 
 
 const C = {bg:"#041426", navy:"#08243b", panel:"#0b2d49", panel2:"#103b5b", cyan:"#43c7ef", blue:"#4b91dc", gold:"#ffc64b", white:"#f5f8fc", muted:"#9cb4c7", line:"rgba(115,196,232,.24)", green:"#55d6ad"};
 const clamp = {extrapolateLeft:"clamp" as const, extrapolateRight:"clamp" as const};
+const cl = clamp;
 const ease = Easing.bezier(.18,.78,.22,1);
 const scenes = [
  {from:0,duration:210,id:"intro",caption:"اختيار الأداة المناسبة يوفر وقتك ويقوي النتيجة."},

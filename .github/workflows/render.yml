@@ -1,7 +1,7 @@
 name: Reference-matched motion video
 on:
   push:
-    branches: [main]
+    branches: [main, 'quality/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Install system tools
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install dependencies
         run: npm install
       - name: TypeScript verification
@@ -33,7 +35,7 @@ jobs:
         run: |
           sudo apt-get update && sudo apt-get install -y ffmpeg
           test -s out/video.mp4
-          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate -of json out/video.mp4 > out/probe.json
+          ffprobe -v error -show_entries format=duration:stream=codec_type,codec_name,width,height,r_frame_rate,duration -of json out/video.mp4 > out/probe.json
           cat out/probe.json
           python - <<'PY'
           import json

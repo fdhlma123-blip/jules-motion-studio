@@ -78,7 +78,8 @@ const ClaudeScene:React.FC=()=>{
    <div style={{height:8,borderRadius:8,background:"#183b53",marginTop:20,overflow:"hidden"}}><div style={{height:"100%",width:interpolate(f,[12,75],[0,100],clamp)+"%",background:"linear-gradient(90deg,"+C.cyan+","+C.gold+")"}}/></div>
    <div style={{display:"flex",justifyContent:"space-between",marginTop:19,gap:10}}>{["تحليل الفكرة","ترتيب النقاط","صياغة المسودة"].map((x,i)=><div key={x} style={{flex:1,textAlign:"center",padding:"12px 5px",borderRadius:12,background:"rgba(42,131,170,.13)",color:i===2?C.gold:"#c9dce8",fontSize:15}}>{x}</div>)}</div>
   </Panel>
-  <div style={{position:"absolute",top:1120,left:75,right:75,display:"flex",gap:12}}><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.cyan}}>✎</div><div style={{fontSize:17,color:C.white}}>كتابة</div></Panel><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.gold}}>⌘</div><div style={{fontSize:17,color:C.white}}>أكواد</div></Panel><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.cyan}}>◇</div><div style={{fontSize:17,color:C.white}}>تحليل</div></Panel></div>
+  <Panel style={{position:"absolute",top:850,left:55,right:55,padding:20}}><div style={{display:"flex",justifyContent:"space-between",color:C.muted,fontSize:14}}><span>OUTPUT / STRUCTURED DRAFT</span><span style={{color:C.green}}>● جاهز للمراجعة</span></div><div style={{display:"flex",gap:14,marginTop:16}}><div style={{flex:1,direction:"rtl",textAlign:"right",color:C.white}}><div style={{fontSize:19,fontWeight:900,marginBottom:9}}>ملخص الفكرة</div><div style={{fontSize:16,color:C.muted,lineHeight:1.7}}>مقدمة واضحة، ثلاث نقاط رئيسية، وخاتمة تدعو للتفاعل.</div></div><div style={{width:190,padding:14,borderRadius:13,background:"rgba(1,15,27,.68)",border:"1px solid rgba(96,180,215,.2)"}}><div style={{height:7,width:"85%",background:C.cyan,borderRadius:8,marginBottom:9}}/><div style={{height:7,width:"66%",background:"#668ba2",borderRadius:8,marginBottom:9}}/><div style={{height:7,width:"76%",background:"#668ba2",borderRadius:8,marginBottom:9}}/><div style={{height:7,width:"48%",background:C.gold,borderRadius:8}}/></div></div></Panel>
+  <div style={{position:"absolute",top:1130,left:75,right:75,display:"flex",gap:12}}><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.cyan}}>✎</div><div style={{fontSize:17,color:C.white}}>كتابة</div></Panel><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.gold}}>⌘</div><div style={{fontSize:17,color:C.white}}>أكواد</div></Panel><Panel style={{flex:1,padding:17,textAlign:"center"}}><div style={{fontSize:28,color:C.cyan}}>◇</div><div style={{fontSize:17,color:C.white}}>تحليل</div></Panel></div>
   <Caption text={scenes[1].caption}/>
  </AbsoluteFill>;
 };
@@ -97,6 +98,7 @@ const ChatGPTScene:React.FC=()=>{
     </div>)}
    </div>
   </Panel>
+  <div style={{position:"absolute",top:1140,left:62,right:62,display:"flex",gap:12}}>{[["01","اطلب","حدد المطلوب"],["02","ولّد","أنشئ المخرجات"],["03","حسّن","راجع النتيجة"]].map((x,i)=><Panel key={x[0]} style={{flex:1,padding:17,textAlign:"center",opacity:fade(f,i*8)}}><div style={{fontSize:14,color:C.gold}}>{x[0]}</div><div style={{fontSize:20,color:C.white,fontWeight:900,marginTop:6}}>{x[1]}</div><div style={{fontSize:14,color:C.muted,marginTop:5}}>{x[2]}</div></Panel>)}</div>
   <Caption text={scenes[2].caption}/>
  </AbsoluteFill>;
 };
@@ -116,6 +118,7 @@ const GeminiScene:React.FC=()=>{
    <div style={{height:8,background:"#173b54",borderRadius:8,marginTop:14,overflow:"hidden"}}><div style={{height:"100%",width:interpolate(f,[5,115],[0,100],clamp)+"%",background:"linear-gradient(90deg,"+C.cyan+","+C.gold+")"}}/></div>
    <div style={{display:"flex",justifyContent:"space-between",marginTop:12,fontSize:14,color:C.muted}}><span>توليد المشاهد</span><span style={{color:C.gold}}>معاينة متحركة</span></div>
   </Panel>
+  <div style={{position:"absolute",top:1125,left:50,right:50,display:"flex",gap:11}}>{[["01","المشهد الأول","افتتاحية"],["02","المشهد الثاني","تفاصيل"],["03","المشهد الثالث","خاتمة"]].map((x,i)=><Panel key={x[0]} style={{flex:1,padding:15,opacity:fade(f,10+i*9)}}><div style={{height:72,borderRadius:10,background:"linear-gradient(145deg,"+(i===1?"#2a5c78":"#17415d")+",#061a2d)",border:"1px solid rgba(112,194,225,.2)",display:"grid",placeItems:"center",color:C.gold,fontSize:25}}>{i===0?"◉":i===1?"✦":"▶"}</div><div style={{fontSize:16,color:C.white,textAlign:"right",direction:"rtl",marginTop:10,fontWeight:800}}>{x[1]}</div><div style={{fontSize:13,color:C.muted,textAlign:"right",direction:"rtl",marginTop:4}}>{x[2]}</div></Panel>)}</div>
   <Caption text={scenes[3].caption}/>
  </AbsoluteFill>;
 };
@@ -131,6 +134,7 @@ const VoiceScene:React.FC=()=>{
    <div style={{height:1,background:"rgba(125,194,223,.18)",margin:"20px 0"}}/>
    <div style={{display:"flex",justifyContent:"space-between",fontSize:16,color:C.white}}><span>العربية</span><span>نبرة واضحة • إيقاع متوازن</span></div>
   </Panel>
+  <div style={{position:"absolute",top:1080,left:55,right:55,display:"flex",gap:12}}><Panel style={{flex:1,padding:18}}><div style={{fontSize:14,color:C.cyan,textAlign:"right"}}>VOICE SETTINGS</div><div style={{display:"flex",justifyContent:"space-between",marginTop:17,color:C.white,fontSize:15}}><span>السرعة</span><span>طبيعي</span></div><div style={{height:6,background:"#1b4059",borderRadius:8,marginTop:9}}><div style={{width:"62%",height:"100%",background:C.gold,borderRadius:8}}/></div><div style={{display:"flex",justifyContent:"space-between",marginTop:17,color:C.white,fontSize:15}}><span>وضوح الصوت</span><span>مرتفع</span></div><div style={{height:6,background:"#1b4059",borderRadius:8,marginTop:9}}><div style={{width:"84%",height:"100%",background:C.cyan,borderRadius:8}}/></div></Panel><Panel style={{width:230,padding:18,textAlign:"center"}}><div style={{fontSize:28,color:C.gold}}>♫</div><div style={{fontSize:17,color:C.white,fontWeight:900,marginTop:8}}>معاينة الصوت</div><div style={{fontSize:14,color:C.muted,marginTop:7}}>استمع ثم اعتمد</div><div style={{marginTop:12,padding:9,borderRadius:20,background:"rgba(65,184,221,.14)",color:C.cyan}}>▶ تشغيل</div></Panel></div>
   <Caption text={scenes[4].caption}/>
  </AbsoluteFill>;
 };
@@ -153,6 +157,7 @@ const CanvaScene:React.FC=()=>{
    </div>
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginTop:15}}><span style={{fontSize:14,color:C.muted}}>قوالب • ألوان • خطوط</span><span style={{padding:"10px 18px",borderRadius:25,background:C.gold,color:"#172333",fontSize:15,fontWeight:900}}>تصدير التصميم ↗</span></div>
   </Panel>
+  <div style={{position:"absolute",top:1110,left:50,right:50}}><div style={{fontSize:15,color:C.cyan,textAlign:"right",marginBottom:12}}>عناصر التصميم</div><div style={{display:"flex",gap:11}}>{["صورة","عنوان","أيقونة","لون"].map((x,i)=><Panel key={x} style={{flex:1,padding:14,textAlign:"center",opacity:fade(f,8+i*7)}}><div style={{height:60,borderRadius:10,background:["linear-gradient(135deg,#1b5473,#0a263d)","linear-gradient(135deg,#c58d40,#17374e)","linear-gradient(135deg,#225b77,#0a263d)","linear-gradient(135deg,#d7a34c,#225b77)"][i],marginBottom:9}}/><div style={{fontSize:15,color:C.white}}>{x}</div></Panel>)}</div></div>
   <Caption text={scenes[5].caption}/>
  </AbsoluteFill>;
 };

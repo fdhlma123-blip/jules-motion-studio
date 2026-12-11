@@ -5,14 +5,14 @@ const C = {bg:"#041426", navy:"#08243b", panel:"#0b2d49", panel2:"#103b5b", cyan
 const clamp = {extrapolateLeft:"clamp" as const, extrapolateRight:"clamp" as const};
 const ease = Easing.bezier(.18,.78,.22,1);
 const scenes = [
- {from:0,duration:225,id:"intro",caption:"اختيار الأداة المناسبة يوفر وقتك ويقوي النتيجة."},
- {from:225,duration:180,id:"claude",caption:"للكتابة والتحليل وبناء الأفكار والأكواد."},
- {from:405,duration:135,id:"chatgpt",caption:"للعصف الذهني وصناعة النصوص والصور."},
- {from:540,duration:210,id:"gemini",caption:"لتحويل الفكرة إلى مشاهد ومحتوى مرئي."},
- {from:750,duration:105,id:"voice",caption:"لإنشاء تعليق صوتي وموجات صوتية طبيعية."},
- {from:855,duration:120,id:"canva",caption:"لتجميع العناصر وتصميم الشكل النهائي."},
- {from:975,duration:120,id:"compare",caption:"لا تبحث عن أداة واحدة لكل شيء؛ وزع المهام."},
- {from:1095,duration:156,id:"end",caption:"ابدأ بالمهمة، ثم اختر الأداة التي تخدمها."}
+ {from:0,duration:210,id:"intro",caption:"اختيار الأداة المناسبة يوفر وقتك ويقوي النتيجة."},
+ {from:210,duration:171,id:"claude",caption:"للكتابة والتحليل وبناء الأفكار والأكواد."},
+ {from:381,duration:84,id:"chatgpt",caption:"للعصف الذهني وصناعة النصوص والصور."},
+ {from:465,duration:219,id:"gemini",caption:"لتحويل الفكرة إلى مشاهد ومحتوى مرئي."},
+ {from:684,duration:81,id:"voice",caption:"لإنشاء تعليق صوتي وموجات صوتية طبيعية."},
+ {from:765,duration:126,id:"canva",caption:"لتجميع العناصر وتصميم الشكل النهائي."},
+ {from:891,duration:105,id:"compare",caption:"لا تبحث عن أداة واحدة لكل شيء؛ وزع المهام."},
+ {from:996,duration:255,id:"end",caption:"ابدأ بالمهمة، ثم اختر الأداة التي تخدمها."}
 ];
 const pop=(f:number,d=0)=>spring({frame:f-d,fps:30,config:{damping:16,stiffness:115,mass:.8}});
 const fade=(f:number,d=0)=>interpolate(f,[d,d+12],[0,1],clamp);
@@ -64,7 +64,6 @@ const Intro:React.FC=()=>{
    {tools.map((t,i)=>{const angle=(-90+i*72+f*.12)*Math.PI/180;const x=50+39*Math.cos(angle);const y=45+39*Math.sin(angle);return <div key={t[0]} style={{position:"absolute",left:x+"%",top:y+"%",transform:"translate(-50%,-50%) scale("+pop(f,i*7)+")",display:"flex",flexDirection:"column",alignItems:"center",gap:8}}><Brand name={t[0]} size={i===4?74:82}/><span style={{fontSize:17,color:C.white,fontWeight:800,textShadow:"0 2px 12px #000"}}>{t[0]}</span></div>})}
   </div>
   <div style={{position:"absolute",bottom:240,left:80,right:80,display:"flex",justifyContent:"center",gap:10}}>{["كتابة","صور","فيديو","صوت","تصميم"].map((x,i)=><span key={x} style={{padding:"9px 14px",borderRadius:30,background:"rgba(30,107,145,.2)",border:"1px solid rgba(90,185,225,.2)",fontSize:15,color:i===2?C.gold:"#c6dce9"}}>{x}</span>)}</div>
-  <Caption text={scenes[0].caption}/>
  </AbsoluteFill>;
 };
 
@@ -194,7 +193,7 @@ const EndScene:React.FC=()=>{
 
 const Scene:React.FC<{id:string;caption:string}> = ({id,caption})=>{
  const f=useCurrentFrame();const Comp=id==="intro"?Intro:id==="claude"?ClaudeScene:id==="chatgpt"?ChatGPTScene:id==="gemini"?GeminiScene:id==="voice"?VoiceScene:id==="canva"?CanvaScene:id==="compare"?CompareScene:EndScene;
- return <AbsoluteFill style={{opacity:interpolate(f,[0,9,scenes.find(s=>s.id===id)!.duration-10,scenes.find(s=>s.id===id)!.duration],[0,1,1,0],cl)}}><Comp/></AbsoluteFill>;
+ return <AbsoluteFill style={{opacity:interpolate(f,[0,9,scenes.find(s=>s.id===id)!.duration-10,scenes.find(s=>s.id===id)!.duration],[0,1,1,0],cl)}}><Comp/><Caption text={caption}/></AbsoluteFill>;
 };
 export const MainVideo:React.FC=()=>{
  const frame=useCurrentFrame();const active=Math.max(0,scenes.findIndex(s=>frame>=s.from&&frame<s.from+s.duration));
